@@ -17,18 +17,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract new version
         run: |
-          unzip -o digital-math-alaser-middle.zip -d extracted
-          cp -a extracted/digital-math-space/. .
+          unzip -o alaser-math-skills-demo.zip -d extracted
+          PROJECT=$(find extracted -name package.json -not -path '*/node_modules/*' -print -quit)
+          test -n "$PROJECT"
+          ROOT=$(dirname "$PROJECT")
+          rsync -a --exclude='.git' --exclude='.github' "$ROOT/" ./
           rm -rf extracted
 
-      - name: Save files
+      - name: Save updated files
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
           if ! git diff --cached --quiet; then
-            git commit -m "Extract math project"
+            git commit -m "Update math demo"
             git push
           fi
