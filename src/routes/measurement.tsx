@@ -1,7 +1,7 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { Btn } from "../components/site/Btn";
 
 export const Route = createFileRoute("/measurement")({
@@ -137,7 +137,9 @@ function EstimateGame() {
   const [score, setScore] = useState(0);
 
   const check = () => {
+    if (msg) return;
     const diff = Math.abs(guess - item.answer) / item.answer;
+    recordAttempt("القياس", diff <= 0.2);
     if (diff <= 0.2) {
       setScore((s) => s + 1);
       setMsg(`✅ تقدير ممتاز! القيمة التقريبية ${item.answer} ${item.unit}`);
@@ -176,7 +178,7 @@ function EstimateGame() {
       </div>
       <div className="mt-4 flex justify-center gap-3">
         <Btn onClick={check} disabled={!!msg}>
-          تحقّقي
+          تحقّق
         </Btn>
         <Btn variant="outline" onClick={next}>
           السؤال التالي
@@ -269,7 +271,7 @@ function MeasurementPage() {
           <ClockActivity />
         </div>
       </Section>
-      <StudentWorks sectionKey="measurement" />
+
     </>
   );
 }

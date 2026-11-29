@@ -1,8 +1,8 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useClientRandom } from "../lib/useClientRandom";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { Btn } from "../components/site/Btn";
 
 export const Route = createFileRoute("/games")({
@@ -51,6 +51,7 @@ function MemoryMatch() {
     if (next.length === 2) {
       setMoves((m) => m + 1);
       const [i, j] = next as [number, number];
+      recordAttempt("الألعاب – المطابقة", deck[i]!.pair === deck[j]!.pair);
       if (deck[i]!.pair === deck[j]!.pair) {
         setDone((d) => [...d, deck[i]!.pair]);
         setOpen([]);
@@ -75,7 +76,7 @@ function MemoryMatch() {
         <h3 className="text-lg font-extrabold">🃏 المطابقة الرياضية</h3>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold">المحاولات {moves}</span>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">طابقي كل عملية ضرب مع ناتجها.</p>
+      <p className="mt-1 text-sm text-muted-foreground">طابق كل عملية ضرب مع ناتجها.</p>
       <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
         {deck.map((c, idx) => {
           const shown = open.includes(idx) || done.includes(c.pair);
@@ -97,7 +98,7 @@ function MemoryMatch() {
         })}
       </div>
       <div className="mt-4 flex items-center justify-center gap-3">
-        {finished && <p className="text-sm font-bold">🎉 أحسنتِ! أنهيتِ اللعبة في {moves} محاولة</p>}
+        {finished && <p className="text-sm font-bold">🎉 أحسنت! أنهيتِ اللعبة في {moves} محاولة</p>}
         <Btn variant="outline" onClick={reset}>
           لعبة جديدة
         </Btn>
@@ -126,9 +127,11 @@ function SequenceChallenge() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (msg || !val.trim()) return;
+    recordAttempt("الألعاب – السلسلة", Number(val) === q.answer);
     if (Number(val) === q.answer) {
       setScore((s) => s + 1);
-      setMsg("✅ ممتاز! اكتشفتِ النمط");
+      setMsg("✅ ممتاز! اكتشفت النمط");
     } else {
       setMsg(`❌ العدد الصحيح هو ${q.answer} — ${q.hint}`);
     }
@@ -163,7 +166,7 @@ function SequenceChallenge() {
           aria-label="إجابتك"
         />
         <Btn type="submit" disabled={!!msg}>
-          تحقّقي
+          تحقّق
         </Btn>
       </form>
       <p className="mt-3 min-h-6 text-center text-sm font-bold">{msg}</p>
@@ -175,12 +178,13 @@ function GuessNumber() {
   const [secret, setSecret] = useClientRandom(() => Math.floor(Math.random() * 100) + 1, 42);
   const [val, setVal] = useState("");
   const [tries, setTries] = useState(0);
-  const [hint, setHint] = useState("خمّني عددًا بين ١ و ١٠٠");
+  const [hint, setHint] = useState("خمّن عددًا بين ١ و ١٠٠");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const g = Number(val);
-    if (!g) return;
+    if (!g || g < 1 || g > 100) return;
+    recordAttempt("الألعاب – العدد السري", g === secret);
     setTries((t) => t + 1);
     if (g === secret) setHint(`🎉 صحيح! العدد هو ${secret} بعد ${tries + 1} محاولة`);
     else setHint(g > secret ? "⬇️ العدد أصغر من ذلك" : "⬆️ العدد أكبر من ذلك");
@@ -189,7 +193,7 @@ function GuessNumber() {
 
   return (
     <Card>
-      <h3 className="text-lg font-extrabold">🔍 خمّني العدد السري</h3>
+      <h3 className="text-lg font-extrabold">🔍 خمّن العدد السري</h3>
       <p className="mt-4 rounded-2xl bg-secondary p-5 text-center text-base font-bold">{hint}</p>
       <form onSubmit={submit} className="mt-4 flex justify-center gap-2">
         <input
@@ -206,7 +210,7 @@ function GuessNumber() {
           onClick={() => {
             setSecret(Math.floor(Math.random() * 100) + 1);
             setTries(0);
-            setHint("خمّني عددًا بين ١ و ١٠٠");
+            setHint("خمّن عددًا بين ١ و ١٠٠");
           }}
         >
           جولة جديدة
@@ -233,7 +237,7 @@ function GamesPage() {
           </div>
         </div>
       </Section>
-      <StudentWorks sectionKey="games" />
+
     </>
   );
 }

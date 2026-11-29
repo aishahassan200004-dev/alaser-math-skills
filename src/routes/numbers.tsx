@@ -1,8 +1,8 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
 import { useClientRandom } from "../lib/useClientRandom";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { Btn } from "../components/site/Btn";
 
 export const Route = createFileRoute("/numbers")({
@@ -92,7 +92,7 @@ function PlaceValueBuilder() {
     <Card>
       <h3 className="text-lg font-extrabold">🧱 بناء العدد بالقيمة المنزلية</h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        حرّكي المؤشرات لتكوين العدد، ولاحظي كيف تتغير المكعبات وقراءة العدد.
+        حرّك المؤشرات لتكوين العدد، ولاحظي كيف تتغير المكعبات وقراءة العدد.
       </p>
       <div className="mt-5 grid gap-3">
         {row("المئات", h, setH, "bg-primary/15 text-primary", 100)}
@@ -133,10 +133,12 @@ function CompareGame() {
 
   const choose = useCallback(
     (sign: string) => {
+      if (msg) return;
+      recordAttempt("الأعداد – المقارنة", sign === answer);
       setTries((n) => n + 1);
       if (sign === answer) {
         setScore((s) => s + 1);
-        setMsg("✅ إجابة صحيحة! أحسنتِ");
+        setMsg("✅ إجابة صحيحة! أحسنت");
       } else {
         setMsg(`❌ الإجابة الصحيحة: ${pair[0]} ${answer} ${pair[1]}`);
       }
@@ -145,7 +147,7 @@ function CompareGame() {
         setMsg(null);
       }, 1100);
     },
-    [answer, pair],
+    [answer, pair, msg],
   );
 
   return (
@@ -197,8 +199,8 @@ function OrderActivity() {
 
   return (
     <Card>
-      <h3 className="text-lg font-extrabold">🔃 رتّبي الأعداد تصاعديًا</h3>
-      <p className="mt-1 text-sm text-muted-foreground">استخدمي الأسهم لتبديل مواقع الأعداد.</p>
+      <h3 className="text-lg font-extrabold">🔃 رتّب الأعداد تصاعديًا</h3>
+      <p className="mt-1 text-sm text-muted-foreground">استخدم الأسهم لتبديل مواقع الأعداد.</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         {nums.map((n, i) => (
           <div key={i} className="rounded-2xl border border-border bg-card p-2 text-center">
@@ -223,8 +225,8 @@ function OrderActivity() {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <Btn onClick={() => setChecked(nums.every((n, i) => i === 0 || nums[i - 1]! <= n))}>
-          تحقّقي من الترتيب
+        <Btn onClick={() => { if (checked !== null) return; const ok = nums.every((n, i) => i === 0 || nums[i - 1]! <= n); setChecked(ok); recordAttempt("الأعداد – الترتيب", ok); }}>
+          تحقّق من الترتيب
         </Btn>
         <Btn
           variant="outline"
@@ -238,7 +240,7 @@ function OrderActivity() {
       </div>
       {checked !== null && (
         <p className="mt-3 text-center text-sm font-bold">
-          {checked ? "🎉 ترتيب صحيح تمامًا!" : "🔁 ليس بعد، حاولي مرة أخرى."}
+          {checked ? "🎉 ترتيب صحيح تمامًا!" : "🔁 ليس بعد، حاول مرة أخرى."}
         </p>
       )}
     </Card>
@@ -262,7 +264,7 @@ function NumbersPage() {
           </div>
         </div>
       </Section>
-      <StudentWorks sectionKey="numbers" />
+
     </>
   );
 }

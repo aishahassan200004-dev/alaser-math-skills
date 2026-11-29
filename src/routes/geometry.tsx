@@ -1,8 +1,8 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useClientRandom } from "../lib/useClientRandom";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { Btn } from "../components/site/Btn";
 
 export const Route = createFileRoute("/geometry")({
@@ -176,6 +176,8 @@ function GuessShape() {
   const [score, setScore] = useState(0);
 
   const guess = (s: Shape) => {
+    if (msg) return;
+    recordAttempt("الهندسة", s.key === target.key);
     if (s.key === target.key) {
       setScore((v) => v + 1);
       setMsg("✅ صحيح! إنه " + target.name);
@@ -191,7 +193,7 @@ function GuessShape() {
   return (
     <Card>
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-extrabold">🎲 خمّني الشكل</h3>
+        <h3 className="text-lg font-extrabold">🎲 خمّن الشكل</h3>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold">النقاط {score}</span>
       </div>
       <svg viewBox="0 0 200 200" className="mx-auto mt-4 w-44">
@@ -252,7 +254,7 @@ function GeometryPage() {
       <Section title="تحدّي الأشكال">
         <GuessShape />
       </Section>
-      <StudentWorks sectionKey="geometry" />
+
     </>
   );
 }

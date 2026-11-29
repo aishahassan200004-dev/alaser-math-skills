@@ -3,40 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Sigma, LogIn, LogOut } from "lucide-react";
 import { navItems } from "./nav";
-import { signOutTeacher, useTeacher } from "../../lib/teacherAuth";
-import { useRouter } from "@tanstack/react-router";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const router = useRouter();
-  const { ready, isTeacher } = useTeacher();
-
-  const teacherLinks = (
-    <>
-      {!ready ? null : isTeacher ? (
-        <button
-          type="button"
-          onClick={async () => {
-            await signOutTeacher();
-            await router.navigate({ to: "/" });
-          }}
-          className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[13px] font-bold text-secondary-foreground transition-colors hover:bg-secondary/80"
-        >
-          <LogOut className="size-3.5" />
-          خروج المعلمة
-        </button>
-      ) : (
-        <Link
-          to="/auth"
-          onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[13px] font-bold text-secondary-foreground transition-colors hover:bg-secondary/80"
-        >
-          <LogIn className="size-3.5" />
-          دخول المعلمة
-        </Link>
-      )}
-    </>
-  );
+  const teacherLinks = <Link to="/auth" onClick={() => setOpen(false)} className="rounded-full bg-secondary px-3 py-2 text-sm font-bold">لوحة المعلمة</Link>;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">

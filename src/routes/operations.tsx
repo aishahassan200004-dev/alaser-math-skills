@@ -1,8 +1,8 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useClientRandom } from "../lib/useClientRandom";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { Btn } from "../components/site/Btn";
 
 export const Route = createFileRoute("/operations")({
@@ -71,8 +71,9 @@ function Practice() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (val.trim() === "") return;
+    if (val.trim() === "" || feedback) return;
     const correct = Number(val) === q.answer;
+    recordAttempt("العمليات الحسابية", correct);
     setStats((s) => ({
       right: s.right + (correct ? 1 : 0),
       total: s.total + 1,
@@ -187,7 +188,8 @@ function SpeedRace() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!running) return;
+    if (!running || !val.trim()) return;
+    recordAttempt("العمليات – تحدي الوقت", Number(val) === q.answer);
     if (Number(val) === q.answer) setScore((s) => s + 1);
     setVal("");
     setQ(makeQuestion(["+", "-", "×"], 2));
@@ -231,7 +233,7 @@ function SpeedRace() {
             </>
           ) : (
             <p className="text-sm font-bold text-muted-foreground">
-              أجيبي عن أكبر عدد من المسائل خلال ٦٠ ثانية.
+              أجب عن أكبر عدد من المسائل خلال ٦٠ ثانية.
             </p>
           )}
           <Btn className="mt-5" onClick={start}>
@@ -257,7 +259,7 @@ function OperationsPage() {
           <SpeedRace />
         </div>
       </Section>
-      <StudentWorks sectionKey="operations" />
+
     </>
   );
 }

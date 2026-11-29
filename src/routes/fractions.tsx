@@ -1,8 +1,8 @@
+import { recordAttempt } from "../lib/demoResults";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useClientRandom } from "../lib/useClientRandom";
 import { PageHero, Section, Card } from "../components/site/PageHero";
-import { StudentWorks } from "../components/site/StudentWorks";
 import { VideoLibrary } from "../components/site/VideoLibrary";
 import { Btn } from "../components/site/Btn";
 
@@ -65,7 +65,7 @@ function Visualizer() {
     <Card>
       <h3 className="text-lg font-extrabold">🍕 مُصوّر الكسور</h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        غيّري البسط والمقام وشاهدي الكسر مرسومًا على شكل بيتزا.
+        غيّري البسط والمقام وشاهد الكسر مرسومًا على شكل بيتزا.
       </p>
       <div className="mt-4">
         <PizzaFraction num={Math.min(num, den)} den={den} color="var(--color-accent)" />
@@ -137,12 +137,14 @@ function CompareFractions() {
   const [score, setScore] = useState(0);
 
   const check = (sign: string) => {
+    if (msg) return;
     const va = a.num / a.den;
     const vb = b.num / b.den;
     const right = va > vb ? ">" : va < vb ? "<" : "=";
+    recordAttempt("الكسور", sign === right);
     if (sign === right) {
       setScore((s) => s + 1);
-      setMsg("✅ صحيح! أحسنتِ");
+      setMsg("✅ صحيح! أحسنت");
     } else {
       setMsg(`❌ الصحيح: ${a.num}/${a.den} ${right} ${b.num}/${b.den}`);
     }
@@ -156,7 +158,7 @@ function CompareFractions() {
   return (
     <Card>
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-extrabold">⚖️ قارني بين الكسرين</h3>
+        <h3 className="text-lg font-extrabold">⚖️ قارن بين الكسرين</h3>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold">النقاط {score}</span>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">
@@ -205,7 +207,7 @@ function FractionsPage() {
         </div>
       </Section>
       <VideoLibrary sectionKey="fractions" defaults={defaultVideos} />
-      <StudentWorks sectionKey="fractions" />
+
     </>
   );
 }
