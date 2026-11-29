@@ -1,0 +1,69 @@
+
+name: Deploy Math Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build website
+        run: npm run build
+
+      - name: Prepare website
+        run: |
+          mkdir -p publish
+          if [ -d .output/public ]; then
+            cp -a .output/public/. publish/
+          elif [ -d dist/client ]; then
+            cp -a dist/client/. publish/
+          elif [ -d dist ]; then
+            cp -a dist/. publish/
+          else
+            exit 1
+          fi
+          if [ ! -f publish/index.html ]; then
+            if [ -f publish/_shell.html ]; then
+              cp publish/_shell.html publish/index.html
+            else
+              exit 1
+            fi
+          fi
+          cp publish/index.html publish/404.html
+          touch publish/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
