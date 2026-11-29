@@ -1,5 +1,5 @@
 
-name: Deploy Math Website
+name: Deploy Math Website V2
 
 on:
   push:
