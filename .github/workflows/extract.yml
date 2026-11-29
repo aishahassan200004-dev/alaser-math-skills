@@ -1,6 +1,10 @@
+
 name: Extract Math Project
 
 on:
+  push:
+    paths:
+      - '.github/workflows/extract.yml'
   workflow_dispatch:
 
 permissions:
@@ -9,6 +13,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,5 +28,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
-          git commit -m "Extract math project" || exit 0
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract math project"
+            git push
+          fi
