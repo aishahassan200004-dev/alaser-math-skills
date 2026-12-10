@@ -18,7 +18,7 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          unzip -o alaser-math-skills-v3.zip -d extracted
+          unzip -o alaser-math-skills-v4.zip -d extracted
           PROJECT=$(find extracted -name package.json -print -quit)
           test -n "$PROJECT"
           ROOT=$(dirname "$PROJECT")
