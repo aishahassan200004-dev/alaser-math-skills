@@ -6,7 +6,6 @@ import { navItems } from "./nav";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const teacherLinks = <Link to="/auth" onClick={() => setOpen(false)} className="rounded-full bg-secondary px-3 py-2 text-sm font-bold">لوحة المعلمة</Link>;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">
@@ -41,7 +40,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          {teacherLinks}
+          
         </div>
 
         <button
@@ -72,7 +71,7 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
-            <li className="pt-1">{teacherLinks}</li>
+            <li className="pt-1"></li>
           </ul>
         </nav>
       )}

@@ -1,3 +1,4 @@
+import { StudentGate } from "../components/site/StudentGate";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -135,7 +136,7 @@ function RootComponent() {
         {!isTeacherPage && <SiteHeader />}
         <main className="flex-1">
           {/* Required: nested routes render here. */}
-          <Outlet />
+          {isTeacherPage ? <Outlet /> : <StudentGate><Outlet /></StudentGate>}
         </main>
         {!isTeacherPage && <SiteFooter />}
       </div>

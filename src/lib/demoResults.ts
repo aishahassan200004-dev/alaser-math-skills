@@ -1,6 +1,7 @@
-export type Attempt = { student: string; skill: string; correct: boolean; date: string };
-const key = 'alaser-demo-attempts-v1';
-export function readAttempts(): Attempt[] { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
-export function recordAttempt(skill: string, correct: boolean) {
-  try { const rows = readAttempts(); rows.push({student: 'متعلم تجريبي', skill, correct, date: new Date().toISOString()}); localStorage.setItem(key, JSON.stringify(rows)); window.dispatchEvent(new Event('demo-results')); } catch { /* preview storage unavailable */ }
+import { auth,db } from './firebase';
+import { addDoc,collection,serverTimestamp } from 'firebase/firestore';
+export async function recordAttempt(skill:string,correct:boolean){
+ const user=auth.currentUser;
+ if(!user?.isAnonymous){alert('يرجى تسجيل الدخول كمتعلم أولاً');return;}
+ try{await addDoc(collection(db,'students',user.uid,'results'),{skill,correct,date:serverTimestamp()});}catch{alert('تعذر حفظ النتيجة. تحقق من الاتصال وحاول مجدداً.');}
 }
