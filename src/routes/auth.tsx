@@ -2,7 +2,7 @@ import {createFileRoute,Link} from '@tanstack/react-router';
 import {useEffect,useState} from 'react';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 import {collection,collectionGroup,doc,onSnapshot,setDoc} from 'firebase/firestore';
-import {auth,db,teacherUid} from '../lib/firebase';
+import {teacherAuth as auth,teacherDb as db,teacherUid} from '../lib/firebase';
 import logo from '../assets/school-logo.jpeg';
 import banner from '../assets/school-banner.jpeg';
 export const Route=createFileRoute('/auth')({component:Dashboard});

@@ -133,12 +133,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        {!isTeacherPage && <SiteHeader />}
+        <SiteHeader />
         <main className="flex-1">
           {/* Required: nested routes render here. */}
           {isTeacherPage ? <Outlet /> : <StudentGate><Outlet /></StudentGate>}
         </main>
-        {!isTeacherPage && <SiteFooter />}
+        <SiteFooter />
       </div>
     </QueryClientProvider>
   );

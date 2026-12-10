@@ -1,7 +1,7 @@
 import schoolBanner from "../../assets/school-banner.jpeg";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Sigma, LogIn, LogOut } from "lucide-react";
+import { Menu, X, Sigma, LayoutDashboard } from "lucide-react";
 import { navItems } from "./nav";
 
 export function SiteHeader() {
@@ -43,6 +43,7 @@ export function SiteHeader() {
           
         </div>
 
+        <Link to="/auth" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-1 rounded-xl bg-primary px-3 py-2 text-xs font-bold text-primary-foreground sm:text-sm"><LayoutDashboard className="size-4"/> لوحة المعلمة</Link>
         <button
           type="button"
           aria-label="القائمة"
