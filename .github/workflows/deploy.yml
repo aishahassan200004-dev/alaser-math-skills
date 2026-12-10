@@ -1,6 +1,4 @@
-
-name: Deploy Math Website V2
-
+name: Deploy Firebase Website
 on:
   push:
     branches: [main]
