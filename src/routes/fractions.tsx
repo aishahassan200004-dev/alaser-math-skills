@@ -141,7 +141,7 @@ function CompareFractions() {
     const va = a.num / a.den;
     const vb = b.num / b.den;
     const right = va > vb ? ">" : va < vb ? "<" : "=";
-    recordAttempt("الكسور", sign === right);
+    recordAttempt("الكسور – المقارنة", sign === right, `${a.num}/${a.den} ؟ ${b.num}/${b.den}`, sign, right);
     if (sign === right) {
       setScore((s) => s + 1);
       setMsg("✅ صحيح! أحسنت");

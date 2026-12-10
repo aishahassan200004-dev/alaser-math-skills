@@ -51,7 +51,7 @@ function MemoryMatch() {
     if (next.length === 2) {
       setMoves((m) => m + 1);
       const [i, j] = next as [number, number];
-      recordAttempt("الألعاب – المطابقة", deck[i]!.pair === deck[j]!.pair);
+      recordAttempt("الألعاب – المطابقة", deck[i]!.pair === deck[j]!.pair, `طابق ${deck[i]!.text}`, deck[j]!.text, deck.find(c=>c.pair===deck[i]!.pair && c.id!==deck[i]!.id)?.text ?? "");
       if (deck[i]!.pair === deck[j]!.pair) {
         setDone((d) => [...d, deck[i]!.pair]);
         setOpen([]);
@@ -128,7 +128,7 @@ function SequenceChallenge() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (msg || !val.trim()) return;
-    recordAttempt("الألعاب – السلسلة", Number(val) === q.answer);
+    recordAttempt("الألعاب – السلسلة", Number(val) === q.answer, q.seq.join("، ")+"، ؟", val, String(q.answer));
     if (Number(val) === q.answer) {
       setScore((s) => s + 1);
       setMsg("✅ ممتاز! اكتشفت النمط");
@@ -184,7 +184,7 @@ function GuessNumber() {
     e.preventDefault();
     const g = Number(val);
     if (!g || g < 1 || g > 100) return;
-    recordAttempt("الألعاب – العدد السري", g === secret);
+    recordAttempt("الألعاب – العدد السري", g === secret, "خمّن العدد السري", String(g), String(secret));
     setTries((t) => t + 1);
     if (g === secret) setHint(`🎉 صحيح! العدد هو ${secret} بعد ${tries + 1} محاولة`);
     else setHint(g > secret ? "⬇️ العدد أصغر من ذلك" : "⬆️ العدد أكبر من ذلك");

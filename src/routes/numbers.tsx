@@ -134,7 +134,7 @@ function CompareGame() {
   const choose = useCallback(
     (sign: string) => {
       if (msg) return;
-      recordAttempt("الأعداد – المقارنة", sign === answer);
+      recordAttempt("الأعداد – المقارنة", sign === answer, `${pair[0]} ؟ ${pair[1]}`, sign, answer);
       setTries((n) => n + 1);
       if (sign === answer) {
         setScore((s) => s + 1);
@@ -225,7 +225,7 @@ function OrderActivity() {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <Btn onClick={() => { if (checked !== null) return; const ok = nums.every((n, i) => i === 0 || nums[i - 1]! <= n); setChecked(ok); recordAttempt("الأعداد – الترتيب", ok); }}>
+        <Btn onClick={() => { if (checked !== null) return; const ok = nums.every((n, i) => i === 0 || nums[i - 1]! <= n); setChecked(ok); recordAttempt("الأعداد – الترتيب", ok, "رتّب الأعداد تصاعدياً", nums.join("، "), [...nums].sort((a,b)=>a-b).join("، ")); }}>
           تحقّق من الترتيب
         </Btn>
         <Btn

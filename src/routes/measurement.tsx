@@ -139,7 +139,7 @@ function EstimateGame() {
   const check = () => {
     if (msg) return;
     const diff = Math.abs(guess - item.answer) / item.answer;
-    recordAttempt("القياس", diff <= 0.2);
+    recordAttempt("القياس – التقدير", diff <= 0.2, `قدّر ${item.name}`, `${guess} ${item.unit}`, `${item.answer} ${item.unit} (هامش 20%)`);
     if (diff <= 0.2) {
       setScore((s) => s + 1);
       setMsg(`✅ تقدير ممتاز! القيمة التقريبية ${item.answer} ${item.unit}`);

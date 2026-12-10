@@ -177,7 +177,7 @@ function GuessShape() {
 
   const guess = (s: Shape) => {
     if (msg) return;
-    recordAttempt("الهندسة", s.key === target.key);
+    recordAttempt("الهندسة – تخمين الشكل", s.key === target.key, "تعرّف على الشكل المعروض", s.name, target.name);
     if (s.key === target.key) {
       setScore((v) => v + 1);
       setMsg("✅ صحيح! إنه " + target.name);

@@ -73,7 +73,7 @@ function Practice() {
     e.preventDefault();
     if (val.trim() === "" || feedback) return;
     const correct = Number(val) === q.answer;
-    recordAttempt("العمليات الحسابية", correct);
+    recordAttempt("العمليات الحسابية – التدريب", correct, `${q.a} ${q.op} ${q.b} = ؟`, val, String(q.answer));
     setStats((s) => ({
       right: s.right + (correct ? 1 : 0),
       total: s.total + 1,
@@ -189,7 +189,7 @@ function SpeedRace() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!running || !val.trim()) return;
-    recordAttempt("العمليات – تحدي الوقت", Number(val) === q.answer);
+    recordAttempt("العمليات – تحدي الوقت", Number(val) === q.answer, `${q.a} ${q.op} ${q.b} = ؟`, val, String(q.answer));
     if (Number(val) === q.answer) setScore((s) => s + 1);
     setVal("");
     setQ(makeQuestion(["+", "-", "×"], 2));

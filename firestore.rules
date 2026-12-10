@@ -10,7 +10,7 @@ service cloud.firestore {
    allow create,update: if owner(id) && open() && request.resource.data.keys().hasOnly(['name','grade']) && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80 && request.resource.data.grade in ['أول متوسط','ثاني متوسط','ثالث متوسط'];
    match /results/{rid} {
     allow read: if owner(id) || teacher();
-    allow create: if owner(id) && open() && exists(/databases/$(database)/documents/students/$(id)) && request.resource.data.keys().hasOnly(['skill','correct','date']) && request.resource.data.skill is string && request.resource.data.skill.size() <= 100 && request.resource.data.correct is bool && request.resource.data.date == request.time;
+    allow create: if owner(id) && open() && exists(/databases/$(database)/documents/students/$(id)) && request.resource.data.keys().hasOnly(['skill','correct','date','question','answer','expected']) && request.resource.data.skill is string && request.resource.data.skill.size() <= 100 && request.resource.data.correct is bool && request.resource.data.question is string && request.resource.data.question.size() <= 500 && request.resource.data.answer is string && request.resource.data.answer.size() <= 500 && request.resource.data.expected is string && request.resource.data.expected.size() <= 500 && request.resource.data.date == request.time;
    }
   }
   match /{path=**}/results/{rid} {allow read: if teacher();}
