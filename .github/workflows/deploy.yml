@@ -1,4 +1,4 @@
-name: Deploy Math Website V4
+name: Deploy Math Dashboard V5
 on:
   push:
     branches: [main]
