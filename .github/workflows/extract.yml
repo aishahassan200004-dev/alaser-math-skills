@@ -1,11 +1,11 @@
 
-name: Extract Firebase Version
+name: Extract Math V3
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/extract.yml'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,25 +13,22 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Firebase Project
+      - name: Extract ZIP
         run: |
-unzip -o alaser-math-skills-v3.zip -d extracted
-          PROJECT=$(find extracted -name package.json -not -path '*/node_modules/*' -print -quit)
+          unzip -o alaser-math-skills-v3.zip -d extracted
+          PROJECT=$(find extracted -name package.json -print -quit)
           test -n "$PROJECT"
           ROOT=$(dirname "$PROJECT")
           rsync -a --exclude='.git' --exclude='.github' "$ROOT/" ./
           rm -rf extracted
 
-      - name: Save files
+      - name: Save changes
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
-          if ! git diff --cached --quiet; then
-            git commit -m "Update Firebase version"
-            git push
-          fi
+          git commit -m "Install Math V3" || exit 0
+          git push
