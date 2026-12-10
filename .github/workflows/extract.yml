@@ -19,7 +19,7 @@ jobs:
 
       - name: Extract Firebase Project
         run: |
-          unzip -o alaser-math-skills-firebase.zip -d extracted
+unzip -o alaser-math-skills-v3.zip -d extracted
           PROJECT=$(find extracted -name package.json -not -path '*/node_modules/*' -print -quit)
           test -n "$PROJECT"
           ROOT=$(dirname "$PROJECT")
